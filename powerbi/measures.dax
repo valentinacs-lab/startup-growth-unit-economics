@@ -1,0 +1,7 @@
+Clientes = COUNTROWS(suscripciones)
+ARPU = AVERAGE(suscripciones[plan_usd])
+CAC = AVERAGE(suscripciones[cac_usd])
+Churn mensual = DIVIDE(SUM(suscripciones[cancelado]),SUMX(suscripciones,suscripciones[idx_baja]-suscripciones[idx_alta]))
+LTV = DIVIDE([ARPU]*0.8,[Churn mensual])
+LTV/CAC = DIVIDE([LTV],[CAC])
+Payback (meses) = DIVIDE([CAC],[ARPU]*0.8)
